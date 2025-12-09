@@ -1,0 +1,210 @@
+/* src/styles/landing.css */
+.landing-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background-color: #f9fafb;
+    margin: 0;
+}
+
+/* Navbar */
+.landing-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s;
+}
+
+.logo-container:hover {
+    transform: scale(1.05);
+}
+
+/* --- CAMBIO AQUÍ: MARCA MÁS GRANDE Y MAYÚSCULAS --- */
+.brand-name {
+    font-size: 2.2rem;       /* Mucho más grande */
+    font-weight: 900;        /* Más grueso (Negrita extra) */
+    color: white;
+    text-transform: uppercase; /* Forzamos mayúsculas */
+    letter-spacing: 2px;     /* Separamos un poco las letras para elegancia */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2); /* Sombra para que se lea bien */
+}
+
+.menu-items {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.user-welcome {
+    color: white;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.btn-nav {
+    padding: 0.6rem 1.4rem;
+    border-radius: 30px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.btn-nav.outline {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.5);
+}
+.btn-nav.outline:hover { background: rgba(255,255,255,0.4); }
+
+.btn-nav.solid { background: white; color: #00d3a6; }
+.btn-nav.solid:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+/* --- CAMBIO AQUÍ: FONDO MÁS TRANSPARENTE --- */
+.hero-section {
+    /* Usamos 0.65 y 0.60 para que sea más transparente y se vea la foto */
+    background: linear-gradient(
+        135deg, 
+        rgba(0, 211, 166, 0.65) 0%, 
+        rgba(5, 150, 105, 0.60) 100%
+    ),
+    url('../assets/img/fondo.jpg'); /* Asegúrate de que la foto exista aquí */
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    color: white;
+    padding: 9rem 2rem 12rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 3.5rem;
+    opacity: 1; /* Quitamos opacidad para que se lea mejor sobre la foto */
+    font-weight: 500;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Search Box */
+.search-box {
+    background: rgba(255, 255, 255, 0.95); /* Un poco translúcido */
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    color: #333;
+    max-width: 750px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.search-label {
+    font-weight: 800;
+    color: #374151;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.search-label::before {
+    content: ''; display: block; width: 5px; height: 18px; background: #00d3a6; border-radius: 4px;
+}
+
+.search-inputs {
+    display: flex;
+    gap: 0;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+    background: white;
+}
+
+.search-inputs:focus-within {
+    border-color: #00d3a6;
+    box-shadow: 0 0 0 4px rgba(0, 211, 166, 0.2);
+}
+
+.search-inputs input {
+    flex: 1;
+    padding: 1.2rem;
+    border: none;
+    font-size: 1.1rem;
+    outline: none;
+    color: #1f2937;
+}
+
+.btn-search {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 0 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-search:hover { background-color: #1d4ed8; }
+
+/* Features */
+.info-section {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 4rem 2rem;
+    text-align: center;
+    background: white;
+    position: relative;
+    top: -60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px -5px rgba(0,0,0,0.1);
+}
+
+.feature { max-width: 280px; }
+
+.feature-icon {
+    font-size: 3rem;
+    background: #ecfdf5;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    color: #00d3a6;
+}
+
+.feature h3 { color: #111827; margin-bottom: 0.8rem; font-size: 1.4rem; font-weight: 700; }
+.feature p { color: #6b7280; line-height: 1.6; font-size: 1.05rem; }

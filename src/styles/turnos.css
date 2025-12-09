@@ -1,0 +1,155 @@
+/* src/styles/turnos.css */
+
+/* --- CONFIGURACIÓN GENERAL --- */
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.contenedor-centrado {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3f4f6;
+    padding: 1rem;
+}
+
+/* --- GRILLA DE MÉDICOS (Para que se vean uno al lado del otro) --- */
+.lista-medicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Mosaico responsive */
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.card-medico {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.card-medico:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: #00d3a6;
+}
+
+.card-avatar { font-size: 2rem; margin-bottom: 0.5rem; }
+.card-nombre { font-weight: bold; font-size: 1.1rem; color: #111827; }
+.card-especialidad { 
+    color: #059669; font-weight: 700; font-size: 0.8rem; 
+    text-transform: uppercase; background: #ecfdf5; 
+    padding: 4px 8px; border-radius: 4px; margin: 5px 0;
+}
+.card-matricula { font-size: 0.85rem; color: #6b7280; margin-top: auto; }
+
+/* --- BOTONES DE HORARIOS --- */
+.grid-horarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-horario {
+    background: white; border: 1px solid #d1d5db; color: #374151;
+    padding: 0.8rem; border-radius: 8px; font-weight: 600; font-size: 1rem;
+    cursor: pointer; transition: all 0.2s;
+}
+
+.btn-horario:hover {
+    border-color: #2563eb; color: #2563eb; background-color: #eff6ff;
+}
+
+.btn-horario.seleccionado {
+    background-color: #2563eb; color: white; border-color: #2563eb;
+    transform: scale(1.05); box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+}
+
+/* --- NUEVO DISEÑO: TICKET DE ÉXITO --- */
+.ticket-exito {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.ticket-header {
+    background: #00d3a6; /* Verde Doctoralia */
+    padding: 2.5rem 2rem;
+    text-align: center;
+    color: white;
+}
+
+.icon-check {
+    font-size: 3rem;
+    background: rgba(255,255,255,0.2);
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem auto;
+    border: 3px solid white;
+}
+
+.ticket-header h1 { margin: 0; font-size: 1.8rem; }
+.ticket-header p { margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 1.1rem; }
+
+.ticket-body { padding: 2rem; }
+
+.dato-fila {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+}
+
+.dato-fila .label { color: #6b7280; font-size: 0.95rem; }
+.dato-fila .valor { font-weight: 600; color: #1f2937; text-align: right; }
+.dato-fila .highlight { color: #00d3a6; text-transform: uppercase; }
+.dato-fila.grande .hora { font-size: 1.5rem; color: #2563eb; }
+
+.divisor-ticket {
+    border-bottom: 2px dashed #e5e7eb;
+    margin: 1.5rem 0;
+    position: relative;
+}
+
+/* Estos pseudo-elementos hacen el efecto de "muesca" del ticket */
+.divisor-ticket::before, .divisor-ticket::after {
+    content: ''; position: absolute; top: -10px;
+    width: 20px; height: 20px; background: #f3f4f6; border-radius: 50%;
+}
+.divisor-ticket::before { left: -40px; } /* Ajustado al padding */
+.divisor-ticket::after { right: -40px; }
+
+.ticket-footer {
+    background: #f9fafb;
+    padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-ticket-primary {
+    background: #2563eb; color: white; border: none; padding: 14px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;
+    transition: background 0.2s;
+}
+.btn-ticket-primary:hover { background: #1d4ed8; }
+
+.btn-ticket-secondary {
+    background: white; color: #4b5563; border: 1px solid #d1d5db; padding: 14px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;
+}
+.btn-ticket-secondary:hover { background: #f3f4f6; }

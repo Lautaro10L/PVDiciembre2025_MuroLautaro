@@ -1,0 +1,294 @@
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-color: #f3f4f6;
+  --text-color: #1f2937;
+  --card-bg: #ffffff;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+/* src/index.css - ESTILOS GLOBALES GARANTIZADOS */
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --verde-doc: #00d3a6; /* Verde Doctoralia */
+  --verde-hover: #059669;
+  --bg-color: #f3f4f6;
+  --text-color: #1f2937;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* --- CLASES DEL PANEL DE PACIENTE (Dashboard) --- */
+.dashboard-container {
+  min-height: 100vh;
+  background-color: #f3f4f6;
+}
+
+.dashboard-header {
+  background-color: var(--verde-doc) !important; /* Forzamos el verde */
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 500;
+}
+
+.btn-logout {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid white;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 350px 1fr; /* Panel izquierdo grande, resto para turnos */
+  gap: 2rem;
+}
+
+/* Tarjeta Perfil */
+.profile-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  height: fit-content;
+}
+
+.profile-card h2 { margin-top: 0; color: #111827; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px; }
+.data-row { 
+  display: flex; 
+  justify-content: space-between; 
+  margin-bottom: 12px; 
+  font-size: 0.95rem; 
+  color: #555;
+  border-bottom: 1px dashed #eee;
+  padding-bottom: 4px;
+}
+
+/* Tarjetas de Turnos en el Panel */
+.grid-turnos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.turno-card-dashboard {
+  background: white;
+  border-left: 6px solid var(--verde-doc);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+}
+
+.turno-header {
+  display: flex; 
+  justify-content: space-between; 
+  margin-bottom: 1rem;
+  font-weight: bold;
+  color: #555;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.turno-status {
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+/* --- CLASES DE SELECCIÓN DE MÉDICO (Grilla) --- */
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+.lista-medicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* GRILLA AUTOMÁTICA */
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card-medico {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-medico:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  border-color: var(--verde-doc);
+}
+
+.card-avatar { font-size: 2rem; margin-bottom: 0.5rem; }
+.card-nombre { font-weight: bold; font-size: 1.1rem; color: #111827; }
+.card-especialidad { 
+  color: var(--verde-doc); 
+  font-weight: 700; 
+  text-transform: uppercase; 
+  font-size: 0.8rem; 
+  margin-bottom: 0.5rem; 
+}
+
+/* --- MODAL Y CONFIRMACIÓN --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: white; padding: 2.5rem; border-radius: 12px;
+  text-align: center; max-width: 400px; width: 90%;
+  box-shadow: 0 20px 25px rgba(0,0,0,0.2);
+}
+
+.btn-confirmar {
+  background: var(--verde-doc); color: white; border: none;
+  padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer;
+}
+
+.btn-cancelar {
+  background: #e5e7eb; color: #374151; border: none;
+  padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 10px;
+}
+
+/* --- ÉXITO --- */
+.card-exito {
+  background: white; padding: 3rem; border-radius: 16px;
+  text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 500px; margin: 2rem auto; border-top: 8px solid var(--verde-doc);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .dashboard-content { grid-template-columns: 1fr; }
+}
+/* ... (Tus estilos anteriores) ... */
+
+/* BOTÓN ATRÁS (Círculo transparente) */
+.btn-atras {
+    background: rgba(255,255,255,0.2); 
+    border: 1px solid white; 
+    color: white; 
+    border-radius: 50%; 
+    width: 40px; 
+    height: 40px; 
+    cursor: pointer; 
+    font-size: 1.2rem;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    transition: 0.2s;
+}
+.btn-atras:hover { background: rgba(255,255,255,0.4); }
+
+/* BOTÓN CANCELAR TURNO (Rojo) */
+.btn-cancelar-turno {
+    background-color: white;
+    color: #ef4444; /* Rojo */
+    border: 1px solid #fca5a5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 100%; /* Ocupa todo el ancho de la tarjeta */
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    margin-top: 5px;
+}
+
+.btn-cancelar-turno:hover {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+}
+/* ... Tus estilos anteriores ... */
+
+/* BOTÓN DESCARGAR PDF (En el Panel) */
+.btn-descargar-pdf {
+    background-color: white;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    margin-top: 5px;
+}
+
+.btn-descargar-pdf:hover {
+    background-color: #eff6ff;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+}
+
+/* BOTÓN DESCARGAR PDF (En el Ticket de Éxito) */
+.btn-ticket-download {
+    background: #00d3a6; /* Verde como el encabezado */
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-ticket-download:hover {
+    background: #059669;
+}
